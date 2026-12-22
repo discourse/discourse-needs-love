@@ -53,7 +53,7 @@ function registerTopicFooterButtons(api, tagName) {
 
     displayed() {
       return (
-        this.get("currentUser.can_needs_love") &&
+        this.currentUser?.can_needs_love &&
         !disableNeedsLoveButton(this.topic, tagName)
       );
     },
@@ -91,7 +91,7 @@ function registerTopicFooterButtons(api, tagName) {
 
     displayed() {
       return (
-        this.get("currentUser.can_needs_love") &&
+        this.currentUser?.can_needs_love &&
         disableNeedsLoveButton(this.topic, tagName)
       );
     },
