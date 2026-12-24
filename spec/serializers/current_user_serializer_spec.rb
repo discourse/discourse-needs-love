@@ -8,14 +8,14 @@ describe CurrentUserSerializer do
 
     before { SiteSetting.needs_love_enabled = true }
 
-    it "should not be included when plugin is disabled" do
+    it "is not included when plugin is disabled" do
       SiteSetting.needs_love_enabled = false
       json = CurrentUserSerializer.new(user, scope: Guardian.new(user), root: false).as_json
 
       expect(json[:can_needs_love]).to eq(nil)
     end
 
-    it "should be false when user can not use needs love" do
+    it "is false when user can not use needs love" do
       SiteSetting.needs_love_allowed_groups = "#{group.id}"
       json = CurrentUserSerializer.new(user, scope: Guardian.new(user), root: false).as_json
 
